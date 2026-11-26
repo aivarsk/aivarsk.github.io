@@ -35,7 +35,7 @@ I am dogfooding `hisstrace` in my [Fuxedo](https://fuxedo.io) project that aims 
 
     spill = await post.openat(path__contains="TUX", flags__bits=0x40)
 
-    w = await post.write(count__ge=200000)
+    w = await post.write(count__ge=4000)
 
     sent = await post.msgsnd(msgsz__lt=100)
 
