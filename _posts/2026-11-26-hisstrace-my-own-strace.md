@@ -4,7 +4,7 @@ title: Hisstrace - my own strace
 tags: strace, ptrace, hisstrace, python
 ---
 
-`strace` was my go-to black-box debugging tool for many years. I used it to understand how applications written in C, Python, Java, Go work, where they froze, which files they are using, and many other questions. It had the annoying string cutting and formatting and I often had to write throw-away parsers of its output. Until I made my own `strace` in Python called [`hisstrace`](https://hisstrace.io).
+`strace` was my go-to black-box debugging tool for many years. I used it to understand how applications written in C, Python, Java, Go work, where they froze, which files they are using, and many other questions. It had the annoying string cutting and formatting and I often had to write throw-away parsers of its output. Until I made my own `strace` in Python called [hisstrace](https://hisstrace.io).
 
 The most powerful feature is that it uses Python's coroutines to control the tracer: you `await` syscall entry or exit and act on that. For example, we can wait for establishing a connection on port 80 (the `connect` syscall) and then wait for all bytes sent and received for that file descriptor only by catching data before `sendto` syscall and after `recvfrom` syscall until the file descriptor is closed with the `close` syscall:
 
