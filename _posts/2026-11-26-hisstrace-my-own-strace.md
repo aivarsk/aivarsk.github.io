@@ -1,6 +1,6 @@
 ---
 layout: post
-title: Hisstrace: my own strace
+title: Hisstrace - my own strace
 tags: strace, ptrace, hisstrace, python
 ---
 
