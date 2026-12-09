@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TigerBeetle Training - Payment Ledgers, Consensus, Production Reality | Aivars Kalvans</title>
+<meta name="description" content="Hands-on TigerBeetle training for teams building payment ledgers. When a TigerBeetle ledger is the right choice, when a well-tuned relational database wins, and how to tell with real numbers. Accounts, transfers, two-phase commits, CDC/outbox, Viewstamped Replication, failure drills, and the GL API pattern. Two or three days, instructor-led.">
+<meta name="keywords" content="TigerBeetle training, TigerBeetle course, TigerBeetle ledger, payments ledger training, ledger database, double-entry accounting, TigerBeetle consensus, TigerBeetle outbox, financial ledger training, ledger internals">
+<link rel="canonical" href="https://aivarsk.com/tigerbeetle-training/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aivarsk.com/tigerbeetle-training/">
+<meta property="og:title" content="TigerBeetle Training - Payment Ledgers, Consensus, Production Reality">
+<meta property="og:description" content="Beyond the official docs: when TigerBeetle fits, when a relational ledger fits better, and how to run it without losing money. 2-3 days, hands-on.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TigerBeetle Training by Aivars Kalvans">
+<meta name="twitter:description" content="Ledger design, consensus, failure drills, and the GL API pattern. 2-3 days, hands-on, honest about fit.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Course",
+  "name": "TigerBeetle for Payments Ledgers - instructor-led training",
+  "description": "Hands-on training on designing, building, and operating ledger systems on TigerBeetle: core primitives, getting data out, consensus and failure behavior, business-case fit, and the GL API pattern for business-facing ledgers.",
+  "provider": {
+    "@type": "Person",
+    "name": "Aivars Kalvans",
+    "url": "https://aivarsk.com/tigerbeetle-training/"
+  },
+  "hasCourseInstance": [
+    {
+      "@type": "CourseInstance",
+      "name": "2-day compressed format",
+      "courseMode": "onsite",
+      "courseWorkload": "P2D"
+    },
+    {
+      "@type": "CourseInstance",
+      "name": "3-day full format",
+      "courseMode": "onsite",
+      "courseWorkload": "P3D"
+    }
+  ]
+}
+</script>
+<style>
+  :root {
+    --paper: #ffffff;
+    --soft: #f0f6f6;
+    --ink: #1d3a42;
+    --body: #3d4f55;
+    --mint: #8ff0b3;
+    --sun: #ffe14d;
+    --line: #d9e3e5;
+    --mono: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
+    --sans: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  body { background: var(--paper); color: var(--body);
+         font-family: var(--sans); margin: 0; padding: 3em 1.25em;
+         line-height: 1.65; font-size: 1.02rem; }
+  .page { max-width: 44em; margin: 0 auto; }
+  h1 { color: var(--ink); font-size: 2rem; letter-spacing: -0.02em;
+       margin: 0 0 0.15em; }
+  .tagline { font-family: var(--mono); color: var(--ink); font-size: 0.95rem;
+             margin: 0 0 2.5em; }
+  .tagline::before { content: "$ "; color: #6b8a93; }
+  h2 { font-family: var(--mono); font-size: 0.85rem; color: var(--ink);
+       text-transform: uppercase; letter-spacing: 0.08em;
+       margin: 3em 0 1em; display: flex; align-items: center; gap: 0.7em; }
+  h2::before { content: ""; display: inline-block; width: 1.5em; height: 0.7em;
+               background: var(--mint); border: 1px solid var(--ink);
+               border-radius: 999px; flex: none; }
+  p { margin: 1em 0 0; }
+  strong { color: var(--ink); }
+  a { color: var(--ink); text-decoration-color: var(--mint);
+      text-decoration-thickness: 3px; text-underline-offset: 2px; }
+  a:hover { background: var(--mint); text-decoration: none; }
+  mark { background: var(--sun); padding: 0 0.2em; color: var(--ink); }
+  .button { margin: 3em 0; }
+  .button a { display: inline-block; font-family: var(--mono); font-weight: bold;
+              background: var(--ink); color: #fff; padding: 0.8em 1.8em;
+              border-radius: 8px; text-decoration: none; }
+  .button a:hover { background: #2c5561; }
+  table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
+  th, td { text-align: left; vertical-align: top; padding: 0.7em 0.8em;
+           border-bottom: 1px solid var(--line); }
+  th { font-family: var(--mono); color: var(--ink); width: 7em; }
+  td:first-child { font-family: var(--mono); font-weight: bold; color: var(--ink); }
+  .day { font-family: var(--mono); font-weight: bold; color: var(--ink); }
+  ul { margin: 1em 0 0; padding-left: 1.3em; }
+  li { margin: 0.35em 0; }
+  footer { margin-top: 4em; font-size: 0.85rem; color: #6b8a93;
+           border-top: 1px solid var(--line); padding-top: 1.2em; }
+</style>
+</head>
+<body>
+<div class="page">
+
+<h1>TigerBeetle Training</h1>
+<p class="tagline">tigerbeetle --mode=training --days=2..3</p>
+
+<p>I am <strong>Aivars Kalvans</strong>. My career started 25 years ago with
+integrating a new banking system, and part of that job was configuring its
+ledger. I then spent 19 years at a payment card software vendor, going from
+developer to lead software architect, through several rewrites of ledger and
+accounting systems: PL/SQL stored procedures first, later C++ on Oracle under
+Tuxedo middleware, reaching thousands of business transactions per second.
+Today I build payment systems and custom
+ledgers as an independent contractor, I write about ledgers and TigerBeetle
+on <a href="https://aivarsk.com">this site</a>, and I put new payment methods
+on TigerBeetle in production.</p>
+
+<p>This is a hands-on, instructor-led training on designing, building, and
+operating ledger systems on TigerBeetle, for engineering teams that run or
+are evaluating high-volume payments. It goes beyond the official
+documentation in one specific way: it covers what production with TigerBeetle
+actually looks like, where it delivers, where it falls short, and how to
+build a reliable business-facing ledger layer on top of it. A core feature of
+the training is <mark>honesty about fit</mark>: participants learn when
+TigerBeetle is the right choice, when a well-tuned relational-database ledger
+is the better option, and how to tell the difference with real numbers
+instead of marketing benchmarks.</p>
+
+<h2>Formats</h2>
+
+<table>
+<tr><td>2 days</td><td>Days 1 and 2 below: the mental model, getting data
+out, consensus and failure behavior, and the hard business-fit questions.
+Half discussion, half labs. Everyone runs their own TigerBeetle instances
+and breaks them on purpose.</td></tr>
+<tr><td>3 days</td><td>Adds Day 3: the GL API pattern for business language
+on top of a physical ledger, an implementation lab, a capstone design
+exercise, and a customer-specific clinic. The second half of Day 3 is
+reserved for <strong>your</strong> use cases: bring the account model that
+keeps you up at night and we take it apart together.</td></tr>
+<tr><td>Follow-up</td><td>Consultancy after the training: architecture
+review, use-case-specific design, implementation and migration support,
+or a Java/Spring Boot port of the reference implementation.</td></tr>
+</table>
+
+<h2>Three days, one story</h2>
+
+<p><span class="day">Day 1. The ledger and its limits.</span> Core
+primitives until they are boring: accounts, transfers, two-phase transfers
+with post/void, links and atomicity, idempotency through client-generated
+IDs, 128-bit integer amounts, flags and balance limits, why you never
+adjust an entry but reverse it. Then the uncomfortable part most courses
+skip: TigerBeetle alone is not a system. Numeric codes and how to pack your
+data into them, the dual-write problem, CDC and the transactional outbox,
+feeding reporting from the outbox stream, querying directly from Postgres
+with the pg_tigerbeetle extension, and an export pattern proven in
+production. Closing with operations reality: monitoring, backup and
+restore, the event log that only grows, the missing users and roles, and
+testing against ephemeral TigerBeetle instances in CI.</p>
+
+<p><span class="day">Day 2. Consensus, failure, and business fit.</span>
+Viewstamped Replication next to Raft, what a replica set buys you, how the
+cluster behaves under partition, and how TigerBeetle's timeout thinking
+differs from most distributed systems. Then the production scar tissue:
+voiding pending transfers, available-amount arithmetic, the side effects of
+keeping debits and credits separate, and the failure stories that only come
+from running it for real, including client/server mismatch, node migration,
+and Kubernetes. Every participant drills on a local 3-node cluster: leader
+election, killed nodes, split brain, recovery, and a ledger integrity check
+at the end. The business half covers the questions that decide projects:
+multi-currency without an FX concept, rate changes between initiation and
+settlement, split fees, corrections and reversing entries, settlement
+cycles without built-in dates, and where idempotency belongs at each layer.</p>
+
+<p><span class="day">Day 3. Implementation and your system.</span> The GL
+API pattern: a service that translates business transactions into accounts
+and transfers, which is also where timeouts, settlement scheduling, and
+start-of-day/end-of-day actually get solved. Participants extend a
+reference GL API (Python/FastAPI, Java supported through the official
+client) with a new business operation, then run a capstone: teams design a
+mini wallet or settlement system, present the account model and failure
+handling, and write their key decisions down as Architecture Decision
+Records. The last block is the open clinic: your use cases on the table,
+structured pros and cons, no single canonical answer pushed, because in
+TigerBeetle there rarely is one.</p>
+
+<h2>Why this and not the official docs</h2>
+
+<p>The official TigerBeetle documentation is good, and the training uses it
+as the baseline. What it cannot give you is judgment shaped by production:
+which benchmark numbers mean something and which ones were produced to mean
+something, what breaks first when the cluster migrates to new IPs at 2 a.m.,
+why the outbox pattern is not optional, and how a ledger built on a
+relational database can still beat expectations when schema and batching
+are done right. Labs run on real booted clusters; participants kill nodes,
+partition networks, and verify the ledger still adds up. When something
+misbehaves in production, this is the knowledge that gets you home.</p>
+
+<h2>Who this is for</h2>
+
+<p>Backend engineers building or integrating payment, wallet, or settlement
+systems. System architects evaluating ledger technologies. SRE and platform
+engineers who will operate TigerBeetle in production. The training assumes
+professional software engineering experience and no prior TigerBeetle
+knowledge; labs use Python by default and Java for those who prefer it.</p>
+
+<h2>Writing on the subject</h2>
+
+<p>The training is backed by years of posts on ledgers and TigerBeetle. A
+few of them:</p>
+
+<ul>
+<li><a href="https://aivarsk.com/2023/08/23/accounting-before-tigerbeetle/">Accounting
+before TigerBeetle: less than 100 transactions per second is a code
+problem, not a hardware problem</a></li>
+<li><a href="https://aivarsk.com/2023/11/04/re-double-entry-accounting-at-scale/">Re:
+double-entry accounting at scale, and the 20-queries-per-transfer
+myth</a></li>
+<li><a href="https://aivarsk.com/2025/03/14/The-COST-of-double-entry-accounting/">The
+COST of double-entry accounting: a ledger in ~25 lines of
+code</a></li>
+<li><a href="https://aivarsk.com/2025/04/10/ledgers-are-simple-stop-spreading-fud/">Ledgers
+are simple, stop spreading FUD</a></li>
+<li><a href="https://aivarsk.com/2025/12/06/tigerbeetle-without-olgp-database1/">TigerBeetle
+without the OLGP database, part one</a></li>
+<li><a href="https://aivarsk.com/2026/07/04/tigerbeetle-without-olgp-database2/">TigerBeetle
+without the OLGP database, part two</a></li>
+</ul>
+
+<p class="button"><a href="mailto:aivars.kalvans@gmail.com">Ask about
+dates and on-site delivery</a></p>
+
+<footer>
+<p>Delivered on-site (preferred) or remote, in English, groups of up to 12
+participants. Participant machines need Linux, Docker or Podman, Python
+3.10+, and 8 GB of RAM for the cluster drills. TigerBeetle is a trademark
+of TigerBeetle, Inc.; this training is independent and not affiliated with
+or endorsed by TigerBeetle.</p>
+</footer>
+
+</div>
+</body>
+</html>
