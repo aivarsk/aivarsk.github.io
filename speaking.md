@@ -13,18 +13,18 @@ What userland utilities won't tell you: uncovering hidden process state in `proc
 
 What userland utilities won't tell you: uncovering hidden process state in `procfs`
 
-- 2026 SREcon26 Europe/Middle East/Africa @ Dublin, Ireland
+- 2026 SREcon26 Europe/Middle East/Africa @ Dublin, Ireland ([abstract](https://www.usenix.org/conference/srecon26emea/presentation/kalvans))
 - 2026 The Hack Summit @ Warsaw, Poland
 
 EXPLAIN: make it make sense
 
-- 2025 PostgreSQL Conference Europe @ Riga, Latvia
+- 2025 PostgreSQL Conference Europe @ Riga, Latvia ([abstract](https://www.postgresql.eu/events/pgconfeu2025/sessions/session/6795-explain-make-it-make-sense/)) ([video](https://www.youtube.com/watch?v=3epKj2bAxho))
 - 2026 154th DevClub.lv @ Riga, Latvia
 
 How to solve a Python mystery
 
 - 2025 PyCon Austria @ Eisenstadt, Austria
-- 2025 DjangoCon Europe @ Dublin, Ireland
+- 2025 DjangoCon Europe @ Dublin, Ireland ([video](https://www.youtube.com/watch?v=lYZHDP0j1Qw))
 - 2025 PyGrunn @ Groningen, Netherlands
 - 2025 PyCon UK @ Manchester, UK
 - 2025 PyCon Spain @ Sevilla, Spain
@@ -41,7 +41,7 @@ QuerySet.explain(): make it make sense
 Raw-dogging the Linux proc filesystem
 
 - 2025 SRE Day London @ London, UK 
-- 2025 Cloud Native Days Austria @ Vienna, Austria
+- 2025 Cloud Native Days Austria @ Vienna, Austria ([video](https://www.youtube.com/watch?v=p2mGO-HbW9A))
 
 The good, the bad, and Kafka
 
@@ -52,7 +52,7 @@ Pessimism, optimism, realism and Django database concurrency
 - 2023 PyCon Italia @ Florence, Italy
 - 2023 PyConPL @ Gliwice, Poland
 - 2023 PyCon Estonia @ Tallinn, Estonia
-- 2023 Django Day Copenhagen @ Copenhagen, Denmark
+- 2023 Django Day Copenhagen @ Copenhagen, Denmark ([video](https://www.youtube.com/watch?v=iFM8DZaeM_M))
 - 2023 PyCon Ireland @ Dublin, Ireland
 
 Talking to payment cards over NFC
@@ -70,7 +70,7 @@ When all you have is DES everything looks like payment card cryptography
 
 From 0 to 3D Secure version 2 – conference talk
 
-- 2020 Payment Conf @ Riga, Latvia
+- 2020 Payment Conf @ Riga, Latvia ([video](https://www.youtube.com/watch?v=tMEmKT3G2Bs))
 
 How a 300€ mobile phone can do what a 0.3€ payment card does
 (HCE, MasterCard Cloud-Based Payments)
@@ -78,7 +78,7 @@ How a 300€ mobile phone can do what a 0.3€ payment card does
 - 2017 TopConf Tallinn @ Tallinn, Estonia
 - 2018 JAX Finance @ London, UK
 - 2018 JAX @ Mainz, Germany
-- 2019 81st DevClub.lv @ Riga, Latvia
+- 2019 81st DevClub.lv @ Riga, Latvia ([video](https://www.youtube.com/watch?v=lW9-3JkiGoQ))
 
 A NoSQL journey in Oracle SQL world – conference talk
 

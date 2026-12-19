@@ -24,7 +24,6 @@ social:
   links:
     - https://github.com/aivarsk
     - https://www.linkedin.com/in/aivarsk
-    - https://stackoverflow.com/story/aivarsk
     - https://twitter.com/aivarskalvans
 
 twitter:
@@ -40,6 +39,9 @@ exclude:
   - README.md
   - LICENSE.md
   - tmp
+  - talks
+  - private-notes.md
+  - private-claims-audit.html
   - "Edit your public profile _ LinkedIn.pdf"
 
 defaults:

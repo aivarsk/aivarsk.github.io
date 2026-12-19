@@ -15,17 +15,17 @@ title: Resume
 
 Payment systems are unforgiving: a rounding error is a bug, a duplicate transfer is an incident, and "eventual consistency" doesn't survive an audit.
 
-I design and fix the systems behind them - high-performance ledgers, banking and payment platforms - and I modernize the legacy estates they run on, Oracle Tuxedo in particular, without big-bang rewrites.
+I design and fix the systems behind them - [high-performance](https://news.cision.com/tieto-old/r/tieto-card-suite-gains-high-performance-with-oracle-supercluster,c2097269) ledgers, banking and payment platforms - and I modernize the legacy estates they run on, Oracle Tuxedo in particular, without big-bang rewrites.
 
 Over 20+ years that has meant:
 
 - Designing transaction processing and ledger systems for banks and fintechs
 - Migrating monolithic payment and banking systems to modern stacks
-- Database performance work: query plans, concurrency, squeezing the last drop out of the engine
-- Incident response and root cause analysis: production debugging, Linux observability, post-mortems that actually find the cause
-- Compliance engineering: EMVCo, 3-D Secure, PCI-DSS
+- Database performance work: [query plans](https://www.youtube.com/watch?v=3epKj2bAxho), [concurrency](https://www.youtube.com/watch?v=iFM8DZaeM_M), squeezing the last drop out of the engine
+- [Incident response and root cause analysis](https://www.youtube.com/watch?v=lYZHDP0j1Qw): production debugging, [Linux observability](https://www.youtube.com/watch?v=p2mGO-HbW9A), post-mortems that actually find the cause
+- Compliance engineering: [EMVCo, 3-D Secure](https://www.youtube.com/watch?v=tMEmKT3G2Bs), PCI-DSS
 
-I wrote "Modernizing Oracle Tuxedo Applications with Python" (Packt) and speak internationally on database concurrency, performance, Python, and Linux observability - most recently at SREcon26 EMEA on hidden process state in procfs. I publish deep-dives at aivarsk.com, lately on building payment systems on TigerBeetle.
+I wrote ["Modernizing Oracle Tuxedo Applications with Python"](https://amzn.to/3ljktiH) (Packt) and [speak internationally](/speaking) on database concurrency, performance, Python, and Linux observability - most recently at [SREcon26 EMEA](https://www.usenix.org/conference/srecon26emea/presentation/kalvans) on hidden process state in procfs. I publish deep-dives at aivarsk.com, lately on [building payment systems on TigerBeetle](/2025/12/06/tigerbeetle-without-olgp-database1/).
 
 ---
 
@@ -74,9 +74,9 @@ Independent consulting and training practice. I help banks, fintechs, and enterp
 - Position changes: Junior Programmer, Programmer, System Analyst, Senior System Analyst, Software Architect, Lead Software Architect.
 - Company name changes: Tieto Konts, TietoEnator, Tieto, TietoEVRY.
 - Conducted training and developed guidelines on C++, SQL, Python, Databases, Tuxedo, and secure coding.
-- Designed and developed 3DS Server and Access Control Server according to 3DSecure version 2 and got it certified.
-- Developed Host Card Emulation according to MasterCard specifications and got it certified.
-- Developed an accounting system, including fee and interest calculation handling thousands of transactions per second.
+- Designed and developed 3DS Server and Access Control Server according to [3DSecure version 2](https://www.youtube.com/watch?v=tMEmKT3G2Bs) and got it certified.
+- Developed [Host Card Emulation](https://www.youtube.com/watch?v=lW9-3JkiGoQ) according to MasterCard specifications and got it certified.
+- Developed an accounting system, including [fee and interest calculation](/2023/08/23/accounting-before-tigerbeetle/) handling [thousands of transactions per second](https://news.cision.com/tieto-old/r/tieto-card-suite-gains-high-performance-with-oracle-supercluster,c2097269).
 - Designed and developed parts of the new card issuing and authorization system.
 - Worked on adopting existing software for Active-Active setup.
 - Developed tools and mechanisms to make existing software PCI DSS and PA-DSS compliant with encryption schemes, key rotation, etc.
@@ -116,12 +116,12 @@ Independent consulting and training practice. I help banks, fintechs, and enterp
 
 ## Community involvement
 
-- Wrote a book "Modernizing Oracle Tuxedo Applications with Python" and maintain https://pypi.org/project/tuxedo
-- Speaking at conferences about Databases, Python, SRE, Security, and Payment Cards (https://aivarsk.com/speaking)
+- Wrote a book ["Modernizing Oracle Tuxedo Applications with Python"](https://amzn.to/3ljktiH) and maintain <https://pypi.org/project/tuxedo>
+- Speaking at conferences about Databases, Python, SRE, Security, and Payment Cards (<https://aivarsk.com/speaking>)
 - [Fuxedo](https://github.com/fuxedo/fuxedo), an Open Source alternative to Oracle Tuxedo
 - Several Open Source projects, including a reliable and mostly compatible Celery replacement
-- JSON encoding speedup for Python 3.12
-- Custom queryset in Model.refresh_from_db for Django 5.1
+- [JSON encoding speedup for Python 3.12](https://github.com/python/cpython/pulls?q=is%3Apr+author%3Aaivarsk+is%3Amerged+json)
+- [Custom queryset in Model.refresh_from_db](https://github.com/django/django/commit/f92641a636a8cb75fc9851396cef4345510a4b52) for Django 5.1
 - Was active in GNOME2 and related projects around 2005, fixing various memory leaks, reducing memory usage to make GNOME usable on my home computer.
 
 ---
